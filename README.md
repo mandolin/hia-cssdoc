@@ -31,21 +31,26 @@ Core annotations use unprefixed tags such as `@component`, `@selector`,
 
 ## Standalone CLI
 
-The eight packages target `1.0.0` as source candidates; registry publication
-is a separate gate. From a source checkout:
+The eight HIA CSSDoc packages were published at `1.0.0`. In an npm project
+on Node.js `^22.23.4 || ^24.22.1`, install the
+[CSSDoc runner](https://www.npmjs.com/package/@hia-doc/cssdoc-runner/v/1.0.0):
 
 ```sh
-npm ci
-npm run smoke:standalone
+npm install --save-dev --save-exact @hia-doc/cssdoc-runner@1.0.0
 ```
 
-The public command exposed by `@hia-doc/cssdoc-runner` is:
+Save the configuration below as `cssdoc.config.json` at the project root.
+Provide `src/components.css` and `tokens/theme.tokens.json`, or keep only the
+input you intend to document. Run the installed command:
 
 ```sh
-cssdoc --config cssdoc.config.json
+npm exec --offline -- cssdoc --config cssdoc.config.json
 ```
 
-Minimal config:
+中文：在项目中安装正式版运行器后，配置 CSS 或设计令牌输入，再执行本地命令。
+迁移旧配置前请参阅[迁移指南](MIGRATION.md)。
+
+Example configuration:
 
 ```json
 {
@@ -172,9 +177,10 @@ Each field retains its own declaration source and localized text.
 
 中文：生产器描述符与CSS领域种类表逐属性提供中英文原生注释，生成API文档保留各字段声明来源和语言正文。
 
-## Source candidate inventory
+## Source checkout and release records
 
-The [release inventory](release/public-packages.json) fixes eight package names,
-dependency order and local candidate status. Every package ships API/MIGRATION
-documents and MIT license. See [first publication gates](release/README.md);
-`npm run release:check:publish-ready` deliberately refuses this source-only train.
+The [source inventory](release/public-packages.json) records the eight package
+names, dependency order and local candidate metadata. Every published package
+ships API and migration documents and an MIT license. The
+[first publication gates](release/README.md) describe the original source
+candidate workflow.
